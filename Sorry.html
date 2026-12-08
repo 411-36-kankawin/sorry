@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ช่อดอกไม้ง้อ 💐</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    overflow-x: hidden;
+    background: linear-gradient(160deg, #fff6e9, #ffe0ea 55%, #ffd0e0);
+    font-family: 'Mali', cursive;
+    color: #a63d5f;
+  }
+
+  h1 { font-size: 1.6rem; text-align: center; }
+
+  /* ---------- ช่อดอกไม้ ---------- */
+  .bouquet {
+    width: min(94vw, 440px);
+    height: auto;
+    max-height: 68vh;
+  }
+
+  .sway {
+    transform-origin: 200px 355px;   /* หมุนรอบจุดที่ผูกโบว์ */
+    animation: sway 4s ease-in-out infinite alternate;
+  }
+
+  .leaf {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: flutter 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes sway {
+    from { transform: rotate(-2.5deg) translateY(0); }
+    to   { transform: rotate(2.5deg) translateY(-4px); }
+  }
+
+  @keyframes flutter {
+    from { transform: rotate(-7deg); }
+    to   { transform: rotate(7deg); }
+  }
+
+  /* สีของดอกกุหลาบ */
+  .red  { --dark: #b3123a; --mid: #dc2a52; --light: #f2557a; }
+  .pink { --dark: #e56b8f; --mid: #f797b1; --light: #ffc2d3; }
+
+  /* ---------- ซองจดหมาย ---------- */
+  .envelope {
+    position: relative;
+    z-index: 1;
+    margin-top: -30px;
+    width: 150px;
+    height: 95px;
+    border: none;
+    border-radius: 10px;
+    background: #fffaf2;
+    box-shadow: 0 8px 20px rgba(166, 61, 95, 0.25);
+    cursor: pointer;
+    overflow: hidden;
+    animation: bounce 1.6s ease-in-out infinite;
+  }
+
+  /* ฝาซอง (สามเหลี่ยม) */
+  .envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    background: #ffc9d8;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+
+  .seal {
+    position: absolute;
+    top: 38px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.8rem;
+  }
+
+  .hint { margin-top: 12px; font-size: 1.05rem; }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-7px); }
+  }
+
+  /* ---------- การ์ดขอโทษ ---------- */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(120, 30, 60, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.4s;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 340px;
+    padding: 32px 20px;
+    text-align: center;
+    background: #fffaf2;
+    border: 4px dashed #ffb3c7;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(120, 30, 60, 0.3);
+    transform: translateY(80px) scale(0.5) rotate(-8deg);
+    transition: transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+
+  /* เมื่อ JavaScript ใส่คลาส open */
+  .overlay.open { opacity: 1; visibility: visible; }
+  .overlay.open .card { transform: translateY(0) scale(1) rotate(0); }
+
+  .face { font-size: 3.5rem; }
+  .message { font-size: 2rem; font-weight: 700; margin: 12px 0 24px; }
+
+  .close-btn {
+    padding: 10px 28px;
+    border: none;
+    border-radius: 30px;
+    background: #f2557a;
+    color: white;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  /* ---------- หัวใจลอย ---------- */
+  .heart {
+    position: fixed;
+    bottom: -40px;
+    z-index: 3;
+    pointer-events: none;
+    animation: floatUp 3s ease-in forwards;
+  }
+
+  @keyframes floatUp {
+    to { transform: translateY(-110vh) rotate(30deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+  <h1>มีอะไรมาให้นะ 🌷</h1>
+
+  <svg class="bouquet" viewBox="0 0 400 460" role="img" aria-label="ช่อดอกกุหลาบสีแดงและชมพู">
+    <defs>
+      <!-- แบบของดอกกุหลาบ 1 ดอก (เอาไปใช้ซ้ำได้) -->
+      <g id="rose">
+        <!-- กลีบนอก -->
+        <circle cx="0"   cy="-22" r="25" fill="var(--mid)"/>
+        <circle cx="22"  cy="-6"  r="25" fill="var(--mid)"/>
+        <circle cx="14"  cy="19"  r="25" fill="var(--mid)"/>
+        <circle cx="-14" cy="19"  r="25" fill="var(--mid)"/>
+        <circle cx="-22" cy="-6"  r="25" fill="var(--mid)"/>
+        <!-- กลีบกลาง -->
+        <circle r="32" fill="var(--light)"/>
+        <path d="M-30 -4 Q-24 32 6 29 Q30 24 30 -4 Q14 18 -4 15 Q-22 12 -30 -4Z" fill="var(--mid)"/>
+        <!-- ใจกลางดอก -->
+        <circle cy="-4" r="20" fill="var(--dark)"/>
+        <path d="M-14 -6 Q-8 -22 8 -18 Q20 -10 12 2 Q2 12 -7 3 Q-11 -8 2 -10 Q9 -9 6 -2"
+              fill="none" stroke="var(--light)" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+
+      <!-- แบบของใบไม้ -->
+      <g id="leaf">
+        <path d="M0 0 Q18 -22 48 -4 Q24 20 0 0Z" fill="#5fa86b"/>
+        <path d="M3 0 Q22 -4 42 -4" fill="none" stroke="#3d7d4c" stroke-width="2"/>
+      </g>
+    </defs>
+
+    <!-- กระดาษห่อด้านหลัง -->
+    <path d="M200 400 L40 170 L110 190 L150 120 L200 160 L255 115 L290 190 L362 168 Z" fill="#ffd9a8"/>
+
+    <!-- ดอกที่ 1 -->
+    <g class="sway" style="animation-delay: -0.5s">
+      <path d="M200 355 Q185 230 130 105" stroke="#3d7d4c" stroke-width="6" fill="none"/>
+      <use href="#rose" class="pink" transform="translate(130 105)"/>
+    </g>
+
+    <!-- ดอกที่ 2 -->
+    <g class="sway" style="animation-delay: -2s">
+      <path d="M200 355 Q215 220 268 100" stroke="#3d7d4c" stroke-width="6" fill="none"/>
+      <use href="#rose" class="pink" transform="translate(268 100)"/>
+    </g>
+
+    <!-- ดอกที่ 3 -->
+    <g class="sway" style="animation-delay: -3.2s">
+      <path d="M200 355 Q195 200 200 75" stroke="#3d7d4c" stroke-width="6" fill="none"/>
+      <use href="#rose" class="red" transform="translate(200 75)"/>
+    </g>
+
+    <!-- ใบไม้ -->
+    <g transform="translate(118 215) rotate(190)"><use href="#leaf" class="leaf"/></g>
+    <g transform="translate(285 212) rotate(-10)"><use href="#leaf" class="leaf" style="animation-delay: -1s"/></g>
+    <g transform="translate(165 145) rotate(235)"><use href="#leaf" class="leaf" style="animation-delay: -2s"/></g>
+    <g transform="translate(235 140) rotate(-55)"><use href="#leaf" class="leaf" style="animation-delay: -1.5s"/></g>
+
+    <!-- ดอกที่ 4 -->
+    <g class="sway" style="animation-delay: -1.2s">
+      <path d="M200 355 Q160 270 92 180" stroke="#3d7d4c" stroke-width="6" fill="none"/>
+      <use href="#rose" class="red" transform="translate(92 180)"/>
+    </g>
+
+    <!-- ดอกที่ 5 -->
+    <g class="sway" style="animation-delay: -2.7s">
+      <path d="M200 355 Q240 260 308 176" stroke="#3d7d4c" stroke-width="6" fill="none"/>
+      <use href="#rose" class="red" transform="translate(308 176)"/>
+    </g>
+
+    <!-- ดอกที่ 6 -->
+    <g class="sway" style="animation-delay: -3.8s">
+      <path d="M200 355 Q180 260 162 177" stroke="#3d7d4c" stroke-width="6" fill="none"/>
+      <use href="#rose" class="red" transform="translate(162 177)"/>
+    </g>
+
+    <!-- ดอกที่ 7 -->
+    <g class="sway" style="animation-delay: -1.7s">
+      <path d="M200 355 Q225 270 240 188" stroke="#3d7d4c" stroke-width="6" fill="none"/>
+      <use href="#rose" class="pink" transform="translate(240 188)"/>
+    </g>
+
+    <!-- ก้านด้านล่าง -->
+    <g stroke="#3d7d4c" stroke-width="7" stroke-linecap="round">
+      <path d="M192 355 L172 445"/>
+      <path d="M200 355 L200 450"/>
+      <path d="M208 355 L228 445"/>
+    </g>
+
+    <!-- กระดาษห่อด้านหน้า -->
+    <path d="M72 218 Q140 285 200 262 Q262 285 330 215 L222 390 L178 390 Z" fill="#ffe9c9"/>
+    <path d="M72 218 L200 310 L178 390 Z" fill="#ffdfb3"/>
+    <path d="M330 215 L200 310 L222 390 Z" fill="#ffdfb3"/>
+
+    <!-- โบว์ -->
+    <g fill="#f2557a">
+      <path d="M200 358 C150 315 130 395 200 366Z"/>
+      <path d="M200 358 C250 315 270 395 200 366Z"/>
+      <path d="M196 366 L160 420 L176 416 L182 430 L204 368Z"/>
+      <path d="M204 366 L240 420 L224 416 L218 430 L196 368Z"/>
+      <circle cx="200" cy="362" r="11" fill="#dc2a52"/>
+    </g>
+  </svg>
+
+  <button class="envelope" id="envelope" aria-label="เปิดการ์ด">
+    <span class="seal">💗</span>
+  </button>
+  <p class="hint">แตะเพื่อเปิดการ์ด 💌</p>
+
+  <div class="overlay" id="overlay">
+    <div class="card">
+      <div class="face">🥺👉👈</div>
+      <p class="message">เค้าขอโทษง้อออ</p>
+      <button class="close-btn" id="closeBtn">ปิดการ์ด</button>
+    </div>
+  </div>
+
+<script>
+  const envelope = document.getElementById("envelope");
+  const overlay = document.getElementById("overlay");
+  const closeBtn = document.getElementById("closeBtn");
+
+  // เปิดการ์ด
+  envelope.addEventListener("click", function () {
+    overlay.classList.add("open");
+
+    // ปล่อยหัวใจ 20 ดวง
+    for (let i = 0; i < 20; i++) {
+      setTimeout(createHeart, i * 120);
+    }
+  });
+
+  // ปิดการ์ด
+  closeBtn.addEventListener("click", function () {
+    overlay.classList.remove("open");
+  });
+
+  // สร้างหัวใจ 1 ดวง แล้วลบทิ้งเมื่อลอยเสร็จ
+  function createHeart() {
+    const heart = document.createElement("span");
+    const emojis = ["💗", "💕", "💖", "🌸"];
+
+    heart.className = "heart";
+    heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    heart.style.left = Math.random() * 95 + "vw";
+    heart.style.fontSize = 18 + Math.random() * 22 + "px";
+
+    document.body.appendChild(heart);
+    setTimeout(function () { heart.remove(); }, 3000);
+  }
+</script>
+</body>
+</html>
